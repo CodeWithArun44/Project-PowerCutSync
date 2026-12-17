@@ -1,0 +1,10 @@
+node_modules/
+dist/
+server/data/
+*.sqlite
+*.sqlite-*
+*.db
+.vite/
+playwright-report/
+test-results/
+.DS_Store
