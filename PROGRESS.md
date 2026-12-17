@@ -6,14 +6,16 @@
   - Implemented Yjs CRDT data store (`client/src/sync/docStore.ts`) with notes (`Y.Map` + `Y.Text` + tombstone delete) and to-dos (`Y.Map` + fractional index ordering).
   - Implemented sync code generator/validator (`client/src/sync/syncCode.ts`).
   - Built React UI (`Header`, `NotesPanel`, `NoteEditor` with CodeMirror 6 + `y-codemirror.next`, `TodosPanel`, responsive CSS + dark mode).
-  - Verified `npm run typecheck` and `npm run test` (client 2 tests, server 1 test) pass.
 - **M2 (Offline Storage & PWA)**:
   - Added `y-indexeddb` (`IndexeddbPersistence`) keyed per sync code so notes and to-dos persist across reloads.
   - Added `vite-plugin-pwa` with `icon.svg`, `manifest.webmanifest`, and Workbox precache service worker (`sw.js`).
-  - Verified `npm run typecheck`, `npm run build`, and `npm run test` pass.
+- **M3 (Sync Server & Pairing)**:
+  - Built Node + Hocuspocus + SQLite sync server (`server/src/index.ts`, `server/src/auth.ts`) that validates 24+ char URL-safe sync codes and rejects invalid/mismatched codes.
+  - Wired `@hocuspocus/provider` in `client/src/App.tsx` with live `Offline / Syncing / Synced` status, `Power Cut` disconnect/restore toggle, `navigator.onLine` handling, and `PairingModal`.
+  - Verified `npm run typecheck`, `npm run build`, and `npm run test` (client 2 tests, server 3 tests) pass.
 
 ## Next
-- **M3 (Sync Server & Pairing)**: Build Hocuspocus server with SQLite extension, sync code authentication, `@hocuspocus/provider` client sync, Pairing modal, live status indicator, and Power Cut toggle.
+- **M4 (Tests)**: Write comprehensive Vitest CRDT & server WebSocket integration tests plus Playwright E2E tests (concurrent note merge, concurrent to-do merge, delete-vs-edit, offline reload, pairing rejection).
 
 ## Known Issues
 - `C:\Program Files\nodejs` is added to `PATH` per command in this shell; `npm.cmd` is used instead of `npm.ps1` due to PowerShell execution policy.

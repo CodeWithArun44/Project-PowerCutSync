@@ -17,6 +17,7 @@
     "@codemirror/state": "^6.5.2",
     "@codemirror/theme-one-dark": "^6.1.2",
     "@codemirror/view": "^6.36.4",
+    "@hocuspocus/provider": "^4.11.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "vite-plugin-pwa": "^2.0.0",
