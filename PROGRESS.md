@@ -12,11 +12,16 @@
 - **M3 (Sync Server & Pairing)**:
   - Built Node + Hocuspocus + SQLite sync server (`server/src/index.ts`, `server/src/auth.ts`) that validates 24+ char URL-safe sync codes and rejects invalid/mismatched codes.
   - Wired `@hocuspocus/provider` in `client/src/App.tsx` with live `Offline / Syncing / Synced` status, `Power Cut` disconnect/restore toggle, `navigator.onLine` handling, and `PairingModal`.
-  - Verified `npm run typecheck`, `npm run build`, and `npm run test` (client 2 tests, server 3 tests) pass.
+- **M4 (Tests)**:
+  - Expanded `client/src/test/docStore.test.ts` (5 tests: local CRUD, concurrent note merge, concurrent to-do add/complete/reorder convergence, delete-vs-edit tombstone behavior).
+  - Expanded `server/src/index.test.ts` (4 tests: sync code auth validation, rejection, and Hocuspocus + SQLite server lifecycle).
+  - Added Playwright E2E suite (`e2e/sync.spec.ts`, 4 tests): two-client offline note merge, concurrent to-do convergence, delete-vs-edit, offline reload persistence, and invalid pairing code rejection.
+  - Verified `npm run typecheck`, `npm run test`, and `npm run test:e2e` all pass.
 
 ## Next
-- **M4 (Tests)**: Write comprehensive Vitest CRDT & server WebSocket integration tests plus Playwright E2E tests (concurrent note merge, concurrent to-do merge, delete-vs-edit, offline reload, pairing rejection).
+- **M5 (Polish & Docs)**: Responsive/dark-mode/keyboard accessibility polish, comprehensive `README.md`.
+- **M6 (Final Run & Verification)**: Clean-install build & test run, start `npm run dev`, and leave the app running.
 
 ## Known Issues
 - `C:\Program Files\nodejs` is added to `PATH` per command in this shell; `npm.cmd` is used instead of `npm.ps1` due to PowerShell execution policy.
-- `chrome_devtools` MCP server is not available to the `browser` subagent; Playwright headless browser will be used in M4/M6 to verify live browser behavior.
+- `chrome_devtools` MCP server is not available to the `browser` subagent; Playwright Chromium is used for all browser verification.

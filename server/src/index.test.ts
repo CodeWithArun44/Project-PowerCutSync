@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { isValidSyncCode, verifySyncAuth } from './auth.js';
+import { createSyncServer } from './index.js';
 
 describe('sync code authentication', () => {
   it('accepts valid 24+ char URL-safe codes matching documentName', () => {
@@ -19,5 +20,13 @@ describe('sync code authentication', () => {
     const a = 'AbCdEfGhIjKlMnOpQrStUvWxYz012345';
     const b = 'ZyXwVuTsRqPoNmLkJiHgFeDcBa987654';
     expect(() => verifySyncAuth(a, b)).toThrow(/does not match/);
+  });
+});
+
+describe('Hocuspocus server', () => {
+  it('starts and stops cleanly with in-memory SQLite', async () => {
+    const server = createSyncServer({ port: 0, database: ':memory:' });
+    await server.listen();
+    await server.destroy();
   });
 });
