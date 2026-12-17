@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import * as Y from 'yjs';
+import { IndexeddbPersistence } from 'y-indexeddb';
 import {
   addTodo,
   createNote,
@@ -16,6 +17,7 @@ import {
   type SyncStatus,
   type TodoItem,
 } from './sync/docStore';
+import { getOrCreateSyncCode } from './sync/syncCode';
 import { Header } from './components/Header';
 import { NotesPanel } from './components/NotesPanel';
 import { NoteEditor } from './components/NoteEditor';
@@ -24,7 +26,8 @@ import { TodosPanel } from './components/TodosPanel';
 const THEME_STORAGE_KEY = 'powercut-theme';
 
 export const App: React.FC = () => {
-  const doc = useMemo(() => new Y.Doc(), []);
+  const [syncCode] = useState<string>(() => getOrCreateSyncCode());
+  const doc = useMemo(() => new Y.Doc(), [syncCode]);
   const [notes, setNotes] = useState<NoteSummary[]>(() => getActiveNotes(doc));
   const [todos, setTodos] = useState<TodoItem[]>(() => getSortedTodos(doc));
   const [selectedNoteId, setSelectedNoteId] = useState<string | null>(null);
@@ -62,12 +65,16 @@ export const App: React.FC = () => {
       });
     };
 
+    const persistence = new IndexeddbPersistence(`powercut-${syncCode}`, doc);
+    persistence.on('synced', refresh);
+
     refresh();
     doc.on('update', refresh);
     return () => {
       doc.off('update', refresh);
+      void persistence.destroy();
     };
-  }, [doc]);
+  }, [doc, syncCode]);
 
   const selectedNote = notes.find((n) => n.id === selectedNoteId) ?? null;
   const selectedYText = selectedNote ? getNoteContent(doc, selectedNote.id) : null;

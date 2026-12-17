@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/header.tsx","./src/components/noteeditor.tsx","./src/components/notespanel.tsx","./src/components/todospanel.tsx","./src/sync/docstore.ts","./src/sync/synccode.ts","./src/test/docstore.test.ts"],"version":"5.9.3"}

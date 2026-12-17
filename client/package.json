@@ -19,7 +19,9 @@
     "@codemirror/view": "^6.36.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "vite-plugin-pwa": "^2.0.0",
     "y-codemirror.next": "^0.3.5",
+    "y-indexeddb": "^9.0.12",
     "yjs": "^13.6.24"
   },
   "devDependencies": {
