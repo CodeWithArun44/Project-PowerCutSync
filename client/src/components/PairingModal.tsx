@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { generateSyncCode, isValidSyncCode } from '../sync/syncCode';
 
 interface PairingModalProps {
@@ -17,12 +17,14 @@ export const PairingModal: React.FC<PairingModalProps> = ({
   const [inputCode, setInputCode] = useState(currentCode);
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     if (open) {
       setInputCode(currentCode);
       setError('');
       setCopied(false);
+      inputRef.current?.focus();
     }
   }, [open, currentCode]);
 
@@ -105,6 +107,7 @@ export const PairingModal: React.FC<PairingModalProps> = ({
         <form onSubmit={handleSubmit} className="pairing-form">
           <label htmlFor="sync-code-input">Sync code</label>
           <input
+            ref={inputRef}
             id="sync-code-input"
             type="text"
             value={inputCode}
